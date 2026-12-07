@@ -1,25 +1,25 @@
 {
   "site": {
-    "handle": "endyzann",
-    "name": "Endyzann",
-    "email": "kamu@email.com",
-    "phone": "+62 8xx-xxxx-xxxx",
-    "web": "www.domainmu.dev",
+    "handle": "andizan",
+    "name": "andi",
+    "email": "andizainuri5@gmail.com",
+    "phone": "+62 889-8946-2277",
+    "web": "http://enza.my.id/",
     "pronouns": "he/him",
     "tz": "Asia/Jakarta"
   },
   "socials": [
     {
       "name": "GitHub",
-      "href": "https://github.com/username"
+      "href": "https://github.com/andizaynury"
     },
     {
       "name": "Instagram",
-      "href": "https://instagram.com/username"
+      "href": "https://instagram.com/andizaynury"
     },
     {
       "name": "LinkedIn",
-      "href": "https://linkedin.com/in/username"
+      "href": "https://www.linkedin.com/in/ahmad-zainuri-241a50207/"
     },
     {
       "name": "Facebook",
@@ -27,11 +27,11 @@
     },
     {
       "name": "YouTube",
-      "href": "https://youtube.com/@username"
+      "href": "https://www.youtube.com/@-AHMADANDIZAINURI"
     },
     {
       "name": "Email",
-      "href": "mailto:kamu@email.com"
+      "href": "mailto:andizainuri5@gmail.com"
     }
   ],
   "skills": [
@@ -155,8 +155,8 @@
     "tagline": "NLP researcher & web builder.",
     "intro": "Informatics student who turns piles of text into topics people can read, and builds websites that organizations actually use.",
     "status": "Open to research and web projects",
-    "role": "Informatics Engineering student @Universitas Trunojoyo Madura",
-    "location": "Your City, Indonesia",
+    "role": "Informatics Engineering Graduated @Universitas Trunojoyo Madura",
+    "location": "Sidoarjo, Indonesia",
     "about": [
       "I’m an Informatics Engineering student at Universitas Trunojoyo Madura, focused on natural language processing and machine learning. I like problems where messy text has to become something a person can read, compare, and act on.",
       "My thesis applies BERTopic to cluster Informatics Engineering abstracts into research topics. The work covers cleaning mixed-language text, turning abstracts into embeddings, tuning the clustering, and checking whether the topics a model finds still make sense when a human reads them.",
@@ -238,8 +238,8 @@
     "tagline": "Peneliti NLP & pembangun web.",
     "intro": "Mahasiswa informatika yang mengubah tumpukan teks menjadi topik yang bisa dibaca, dan membangun website yang benar-benar dipakai organisasi.",
     "status": "Terbuka untuk riset dan proyek web",
-    "role": "Mahasiswa Teknik Informatika @Universitas Trunojoyo Madura",
-    "location": "Kota Anda, Indonesia",
+    "role": "Lulusan Teknik Informatika @Universitas Trunojoyo Madura",
+    "location": "Sidoarjo, Indonesia",
     "about": [
       "Saya mahasiswa Teknik Informatika di Universitas Trunojoyo Madura yang berfokus pada pemrosesan bahasa alami dan machine learning. Saya suka masalah di mana teks yang berantakan harus menjadi sesuatu yang bisa dibaca, dibandingkan, dan ditindaklanjuti.",
       "Tesis saya menerapkan BERTopic untuk mengelompokkan abstrak Teknik Informatika menjadi topik penelitian. Pekerjaannya mencakup membersihkan teks campuran bahasa, mengubah abstrak menjadi embedding, menyetel pengelompokan, dan memeriksa apakah topik temuan model masuk akal saat dibaca manusia.",
