@@ -1,0 +1,23 @@
+---
+import { site, ui } from '../data/site';
+const u = ui[(Astro.props.lang ?? 'en') as 'en' | 'id'];
+const item = 'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors hover:bg-surface2';
+const ic = 'size-4 fill-none stroke-current text-mute';
+---
+<div class="relative">
+  <details data-cvd data-pop="l" class="group">
+    <summary class="inline-flex h-11 cursor-pointer list-none items-center gap-2 rounded-xl border border-line bg-surface px-5 text-sm font-medium transition hover:border-accent/50 [&::-webkit-details-marker]:hidden">
+      {u.cv}
+      <svg viewBox="0 0 24 24" class="size-4 fill-none stroke-current transition-transform group-open:rotate-180" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <div class="pop absolute left-0 z-30 mt-2 w-[min(13rem,calc(100vw-2rem))] rounded-xl border border-line bg-surface p-1.5 shadow-2xl shadow-black/60">
+      <a href={site.cv} target="_blank" rel="noopener" class={item}><svg viewBox="0 0 24 24" class={ic} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>{u.view}</a>
+      <a href={site.cv} download={`CV-${site.name}.pdf`} class={item}><svg viewBox="0 0 24 24" class={ic} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4-4m-4 4-4-4M4 20h16"/></svg>{u.download}</a>
+    </div>
+  </details>
+</div>
+<script>
+  const close = (t?: EventTarget | null) => document.querySelectorAll<HTMLDetailsElement>('details[data-cvd][open]').forEach(d => { if (!t || !d.contains(t as Node)) d.removeAttribute('open'); });
+  document.addEventListener('click', e => close(e.target));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+</script>

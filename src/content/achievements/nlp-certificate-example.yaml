@@ -1,0 +1,17 @@
+slug: nlp-certificate-example
+order: 10
+type: cert
+title: 'Example: NLP course certificate'
+issuer: Issuer name
+date: 2026-06
+credId: ABC-1234
+url: '#'
+image: /certs/sample.svg
+tags:
+- NLP
+- Python
+sample: true
+en:
+  desc: Replace with what the course covered and what you built for it.
+id:
+  desc: Ganti dengan materi kursus dan apa yang Anda bangun.

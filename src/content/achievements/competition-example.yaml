@@ -1,0 +1,13 @@
+slug: competition-example
+order: 30
+type: award
+title: 'Example: competition or scholarship'
+issuer: Organizer name
+date: 2025-11
+tags:
+- Award
+sample: true
+en:
+  desc: Replace with the award, your rank, and the number of participants.
+id:
+  desc: Ganti dengan penghargaan, peringkat Anda, dan jumlah peserta.

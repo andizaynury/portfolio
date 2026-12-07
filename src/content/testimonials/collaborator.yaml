@@ -1,0 +1,10 @@
+slug: collaborator
+order: 30
+name: Collaborator name
+sample: true
+en:
+  role: Village government project
+  quote: Mention what you delivered and how it helped them.
+id:
+  role: Proyek pemerintah desa
+  quote: Sebutkan apa yang Anda hasilkan dan bagaimana itu membantu mereka.

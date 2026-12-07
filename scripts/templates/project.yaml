@@ -1,0 +1,47 @@
+# Made by: npm run new -- project my-slug   (the file name becomes the URL)
+slug: __SLUG__
+order: 10              # smaller number is shown first
+cat: web               # web | mobile | data | ml
+featured: false        # true = wide card
+viz: false             # leave false (true draws the topic-cluster graphic)
+sample: false          # true shows an "Example content" banner
+stack: [Astro, Tailwind CSS]
+links:                 # delete the lines you do not need
+  repo: "https://github.com/username/repo"
+  demo: "https://example.com"
+images:                # put the files in public/projects/
+  - /projects/my-slug-1.png
+en:
+  title: "Project title"
+  summary: "One or two sentences for the card."
+  status: "Live"
+  role: "Developer"
+  duration: "3 months"
+  team: "Solo"
+  captions: ["Caption for image 1"]
+  overview: "What it is and who it is for."
+  problem: "The problem it solves."
+  approach:
+    - { title: "Step one", body: "What you did." }
+    - { title: "Step two", body: "What you did next." }
+  results:
+    - { label: "Metric name", value: "0" }
+  challenges: ["A hard part and how you solved it."]
+  learnings: ["One thing you learned."]
+id:
+  title: "Judul proyek"
+  summary: "Satu atau dua kalimat untuk kartu."
+  status: "Live"
+  role: "Developer"
+  duration: "3 bulan"
+  team: "Sendiri"
+  captions: ["Keterangan gambar 1"]
+  overview: "Apa itu dan untuk siapa."
+  problem: "Masalah yang diselesaikan."
+  approach:
+    - { title: "Langkah satu", body: "Yang Anda lakukan." }
+    - { title: "Langkah dua", body: "Yang Anda lakukan berikutnya." }
+  results:
+    - { label: "Nama metrik", value: "0" }
+  challenges: ["Bagian sulit dan cara menyelesaikannya."]
+  learnings: ["Satu hal yang Anda pelajari."]

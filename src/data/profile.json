@@ -1,0 +1,320 @@
+{
+  "site": {
+    "handle": "endyzann",
+    "name": "Endyzann",
+    "email": "kamu@email.com",
+    "phone": "+62 8xx-xxxx-xxxx",
+    "web": "www.domainmu.dev",
+    "pronouns": "he/him",
+    "tz": "Asia/Jakarta"
+  },
+  "socials": [
+    {
+      "name": "GitHub",
+      "href": "https://github.com/username"
+    },
+    {
+      "name": "Instagram",
+      "href": "https://instagram.com/username"
+    },
+    {
+      "name": "LinkedIn",
+      "href": "https://linkedin.com/in/username"
+    },
+    {
+      "name": "Facebook",
+      "href": "https://facebook.com/username"
+    },
+    {
+      "name": "YouTube",
+      "href": "https://youtube.com/@username"
+    },
+    {
+      "name": "Email",
+      "href": "mailto:kamu@email.com"
+    }
+  ],
+  "skills": [
+    {
+      "group": "NLP & ML",
+      "items": [
+        {
+          "name": "Python",
+          "url": "https://www.python.org",
+          "icon": "python"
+        },
+        {
+          "name": "BERTopic",
+          "url": "https://maartengr.github.io/BERTopic/",
+          "icon": ""
+        },
+        {
+          "name": "scikit-learn",
+          "url": "https://scikit-learn.org",
+          "icon": "scikitlearn"
+        },
+        {
+          "name": "UMAP",
+          "url": "https://umap-learn.readthedocs.io",
+          "icon": ""
+        },
+        {
+          "name": "HDBSCAN",
+          "url": "https://hdbscan.readthedocs.io",
+          "icon": ""
+        },
+        {
+          "name": "Sentence embeddings",
+          "url": "https://www.sbert.net",
+          "icon": ""
+        }
+      ]
+    },
+    {
+      "group": "Data",
+      "items": [
+        {
+          "name": "pandas",
+          "url": "https://pandas.pydata.org",
+          "icon": "pandas"
+        },
+        {
+          "name": "NumPy",
+          "url": "https://numpy.org",
+          "icon": "numpy"
+        },
+        {
+          "name": "Jupyter",
+          "url": "https://jupyter.org",
+          "icon": "jupyter"
+        },
+        {
+          "name": "Matplotlib",
+          "url": "https://matplotlib.org",
+          "icon": ""
+        }
+      ]
+    },
+    {
+      "group": "Web",
+      "items": [
+        {
+          "name": "HTML",
+          "url": "https://developer.mozilla.org/docs/Web/HTML",
+          "icon": "html5"
+        },
+        {
+          "name": "CSS",
+          "url": "https://developer.mozilla.org/docs/Web/CSS",
+          "icon": "css3"
+        },
+        {
+          "name": "JavaScript",
+          "url": "https://developer.mozilla.org/docs/Web/JavaScript",
+          "icon": "javascript"
+        },
+        {
+          "name": "Astro",
+          "url": "https://astro.build",
+          "icon": "astro"
+        },
+        {
+          "name": "Tailwind CSS",
+          "url": "https://tailwindcss.com",
+          "icon": "tailwindcss"
+        }
+      ]
+    },
+    {
+      "group": "Tools",
+      "items": [
+        {
+          "name": "Git",
+          "url": "https://git-scm.com",
+          "icon": "git"
+        },
+        {
+          "name": "GitHub",
+          "url": "https://github.com",
+          "icon": "github"
+        },
+        {
+          "name": "Vercel",
+          "url": "https://vercel.com",
+          "icon": "vercel"
+        },
+        {
+          "name": "VS Code",
+          "url": "https://code.visualstudio.com",
+          "icon": ""
+        }
+      ]
+    }
+  ],
+  "en": {
+    "tagline": "NLP researcher & web builder.",
+    "intro": "Informatics student who turns piles of text into topics people can read, and builds websites that organizations actually use.",
+    "status": "Open to research and web projects",
+    "role": "Informatics Engineering student @Universitas Trunojoyo Madura",
+    "location": "Your City, Indonesia",
+    "about": [
+      "I’m an Informatics Engineering student at Universitas Trunojoyo Madura, focused on natural language processing and machine learning. I like problems where messy text has to become something a person can read, compare, and act on.",
+      "My thesis applies BERTopic to cluster Informatics Engineering abstracts into research topics. The work covers cleaning mixed-language text, turning abstracts into embeddings, tuning the clustering, and checking whether the topics a model finds still make sense when a human reads them.",
+      "Beside research I build websites for real organizations. I’m building a full profile website for a village government, from deciding which pages residents need to shipping fast pages that work well on a phone.",
+      "The thesis is a team effort with co-authors and supervisors, so I care about clear notebooks and documented methods. I work in Bahasa Indonesia and English, and I’m open to research collaboration, internships, and web projects."
+    ],
+    "focus": [
+      "Topic modeling",
+      "Text preprocessing",
+      "Cluster evaluation",
+      "Performance-first web"
+    ],
+    "experience": [
+      {
+        "role": "Thesis Researcher",
+        "org": "Universitas Trunojoyo Madura",
+        "period": "Now",
+        "tags": [
+          "BERTopic",
+          "UMAP",
+          "HDBSCAN",
+          "Python"
+        ],
+        "points": [
+          "Building a BERTopic pipeline that clusters Informatics Engineering abstracts into research topics.",
+          "Working with co-authors and supervisors on method and evaluation.",
+          "Keeping notebooks and settings documented so results can be reproduced."
+        ]
+      },
+      {
+        "role": "Web Developer",
+        "org": "Village government project",
+        "period": "Now",
+        "tags": [
+          "Astro",
+          "Tailwind CSS",
+          "Responsive"
+        ],
+        "points": [
+          "Building a full profile website with pages, news, and public information.",
+          "Planning content around what residents look for most.",
+          "Keeping pages light so they load quickly on mobile networks."
+        ]
+      },
+      {
+        "role": "Your role",
+        "org": "Company or organization",
+        "period": "20XX – 20XX",
+        "tags": [
+          "Tag",
+          "Tag"
+        ],
+        "points": [
+          "Replace this with what you shipped and the result it had."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "school": "Universitas Trunojoyo Madura",
+        "period": "20XX – Present",
+        "degree": "Bachelor’s",
+        "field": "Informatics Engineering",
+        "tags": [
+          "NLP",
+          "Machine Learning",
+          "BERTopic",
+          "Informatics Engineering"
+        ],
+        "points": [
+          "Coursework and research focused on NLP and machine learning.",
+          "Thesis: topic clustering of Informatics Engineering abstracts with BERTopic.",
+          "Collaborating with co-authors and supervisors on the research."
+        ]
+      }
+    ]
+  },
+  "id": {
+    "tagline": "Peneliti NLP & pembangun web.",
+    "intro": "Mahasiswa informatika yang mengubah tumpukan teks menjadi topik yang bisa dibaca, dan membangun website yang benar-benar dipakai organisasi.",
+    "status": "Terbuka untuk riset dan proyek web",
+    "role": "Mahasiswa Teknik Informatika @Universitas Trunojoyo Madura",
+    "location": "Kota Anda, Indonesia",
+    "about": [
+      "Saya mahasiswa Teknik Informatika di Universitas Trunojoyo Madura yang berfokus pada pemrosesan bahasa alami dan machine learning. Saya suka masalah di mana teks yang berantakan harus menjadi sesuatu yang bisa dibaca, dibandingkan, dan ditindaklanjuti.",
+      "Tesis saya menerapkan BERTopic untuk mengelompokkan abstrak Teknik Informatika menjadi topik penelitian. Pekerjaannya mencakup membersihkan teks campuran bahasa, mengubah abstrak menjadi embedding, menyetel pengelompokan, dan memeriksa apakah topik temuan model masuk akal saat dibaca manusia.",
+      "Di luar riset, saya membangun website untuk organisasi nyata. Saya sedang membangun website profil lengkap untuk pemerintah desa, mulai dari menentukan halaman yang dibutuhkan warga sampai merilis halaman cepat yang nyaman di ponsel.",
+      "Tesis ini dikerjakan bersama rekan penulis dan dosen pembimbing, jadi saya peduli pada notebook yang rapi dan metode yang terdokumentasi. Saya bekerja dalam Bahasa Indonesia dan Inggris, dan terbuka untuk kolaborasi riset, magang, dan proyek web."
+    ],
+    "focus": [
+      "Topic modeling",
+      "Prapemrosesan teks",
+      "Evaluasi klaster",
+      "Web yang cepat"
+    ],
+    "experience": [
+      {
+        "role": "Peneliti Tesis",
+        "org": "Universitas Trunojoyo Madura",
+        "period": "Sekarang",
+        "tags": [
+          "BERTopic",
+          "UMAP",
+          "HDBSCAN",
+          "Python"
+        ],
+        "points": [
+          "Membangun pipeline BERTopic yang mengelompokkan abstrak Teknik Informatika menjadi topik penelitian.",
+          "Bekerja dengan rekan penulis dan dosen pembimbing pada metode dan evaluasi.",
+          "Mendokumentasikan notebook dan pengaturan agar hasil bisa direproduksi."
+        ]
+      },
+      {
+        "role": "Web Developer",
+        "org": "Proyek pemerintah desa",
+        "period": "Sekarang",
+        "tags": [
+          "Astro",
+          "Tailwind CSS",
+          "Responsif"
+        ],
+        "points": [
+          "Membangun website profil lengkap dengan halaman, berita, dan informasi publik.",
+          "Menyusun konten berdasarkan yang paling dicari warga.",
+          "Menjaga halaman tetap ringan agar cepat dimuat di jaringan seluler."
+        ]
+      },
+      {
+        "role": "Peran Anda",
+        "org": "Perusahaan atau organisasi",
+        "period": "20XX – 20XX",
+        "tags": [
+          "Tag",
+          "Tag"
+        ],
+        "points": [
+          "Ganti dengan hal yang Anda rilis dan dampaknya."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "school": "Universitas Trunojoyo Madura",
+        "period": "20XX – Sekarang",
+        "degree": "Sarjana (S1)",
+        "field": "Teknik Informatika",
+        "tags": [
+          "NLP",
+          "Machine Learning",
+          "BERTopic",
+          "Teknik Informatika"
+        ],
+        "points": [
+          "Perkuliahan dan riset berfokus pada NLP dan machine learning.",
+          "Tesis: pengelompokan topik abstrak Teknik Informatika dengan BERTopic.",
+          "Berkolaborasi dengan rekan penulis dan dosen pembimbing."
+        ]
+      }
+    ]
+  }
+}

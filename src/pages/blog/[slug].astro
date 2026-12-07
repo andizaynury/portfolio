@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import BlogPost from '../../components/BlogPost.astro';
+export async function getStaticPaths() {
+  const all = (await getCollection('blog')).filter(p => p.data.lang === 'en').sort((a, b) => +b.data.date - +a.data.date);
+  return all.map((entry, i) => ({ params: { slug: entry.id.split('/')[1] }, props: { entry, prev: all[i + 1], next: all[i - 1] } }));
+}
+const { entry, prev, next } = Astro.props;
+---
+<BlogPost lang="en" entry={entry} prev={prev} next={next} />

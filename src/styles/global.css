@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@theme {
+  --color-bg: #0A0F0D; --color-surface: #111917; --color-surface2: #16201D; --color-line: #1F2D29;
+  --color-ink: #E8F0EC; --color-mute: #8A9A94; --color-accent: #34D399; --color-amber: #F5B942;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+}
+html { background: var(--color-bg); color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { overflow-x: clip; -webkit-text-size-adjust: 100%; background: var(--color-bg); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 6px; }
+.grid-bg { background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 100%); position: absolute; inset: 0; opacity: .45; pointer-events: none; }
+.spot { position: relative; }
+.spot::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(420px circle at var(--x, 50%) var(--y, 0%), rgba(52,211,153,.13), transparent 60%); }
+.spot:hover::before { opacity: 1; }
+.marquee { animation: marquee 32s linear infinite; }
+.scan { animation: scan 5s ease-in-out infinite alternate; }
+.rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes scan { from { top: 4%; } to { top: 96%; } }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { *, ::before { animation: none !important; scroll-behavior: auto !important; } }
+@media (max-width: 640px) { html { font-size: 15px; } }
+/* Skill cloud: scattered text -> clustered patterns */
+.chip { display: inline-block; margin: .25rem; border: 1px solid var(--color-line); background: var(--color-surface); color: var(--color-mute); border-radius: 999px; padding: .3rem .85rem; font: 400 .8rem var(--font-mono); white-space: nowrap; will-change: transform;
+  transition: transform .9s cubic-bezier(.2,.8,.2,1) var(--dl, 0s), border-color .6s, color .6s, opacity .3s; }
+.chip i { display: block; font-style: normal; animation: bob 5s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+.box { display: none; border: 1px dashed var(--color-line); border-radius: 1rem; opacity: 0; pointer-events: none; transition: opacity .6s .4s, border-color .6s; }
+.box span { position: absolute; left: .9rem; top: .6rem; font: 500 .7rem var(--font-mono); color: var(--c); }
+.cloud.js .chip, .cloud.js .box { position: absolute; left: 0; top: 0; margin: 0; }
+.cloud.js .box { display: block; }
+.cloud[data-mode="cl"] .chip { border-color: color-mix(in srgb, var(--c) 55%, transparent); color: var(--c); }
+.cloud[data-mode="cl"] .box { opacity: 1; border-color: color-mix(in srgb, var(--c) 28%, transparent); }
+.cloud[data-hl="0"] .chip:not([data-g="0"]), .cloud[data-hl="1"] .chip:not([data-g="1"]),
+.cloud[data-hl="2"] .chip:not([data-g="2"]), .cloud[data-hl="3"] .chip:not([data-g="3"]) { opacity: .25; }
+@keyframes bob { to { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .chip, .box { transition: none; } }
+/* Blog prose */
+.prose-x { font-size: 1.0625rem; line-height: 1.8; color: #C5D2CC; }
+.prose-x > * + * { margin-top: 1.25rem; }
+.prose-x h2 { margin-top: 2.75rem; font-size: 1.6rem; line-height: 1.25; font-weight: 600; letter-spacing: -.02em; color: var(--color-ink); scroll-margin-top: 5rem; }
+.prose-x h3 { margin-top: 2rem; font-size: 1.2rem; font-weight: 600; color: var(--color-ink); scroll-margin-top: 5rem; }
+.prose-x a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+.prose-x strong { color: var(--color-ink); font-weight: 600; }
+.prose-x ul { list-style: disc; padding-left: 1.4rem; } .prose-x ol { list-style: decimal; padding-left: 1.4rem; }
+.prose-x li + li { margin-top: .4rem; } .prose-x li::marker { color: var(--color-accent); }
+.prose-x blockquote { border-left: 2px solid var(--color-accent); padding-left: 1.1rem; color: var(--color-mute); font-style: italic; }
+.prose-x code { font-family: var(--font-mono); font-size: .875em; background: var(--color-surface2); border: 1px solid var(--color-line); border-radius: 6px; padding: .1em .4em; }
+.prose-x pre { overflow-x: auto; border: 1px solid var(--color-line); border-radius: 14px; padding: 1rem 1.1rem; font-size: .85rem; line-height: 1.7; }
+.prose-x pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+.prose-x img { border-radius: 14px; border: 1px solid var(--color-line); }
+@media (max-width: 640px) { .prose-x { font-size: 1rem; } .prose-x h2 { font-size: 1.4rem; } }

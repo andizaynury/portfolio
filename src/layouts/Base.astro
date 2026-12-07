@@ -1,0 +1,23 @@
+---
+import '../styles/global.css';
+import { site, content } from '../data/site';
+const { title, lang = 'en', alt, desc } = Astro.props;
+const og = new URL('/og.png', Astro.site ?? Astro.url).href;
+const c = content[lang as 'en' | 'id'];
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title ?? `${site.name} | ${c.tagline}`}</title>
+  <meta name="description" content={desc ?? c.intro} /><meta name="theme-color" content="#0A0F0D" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="canonical" href={Astro.url.href} />
+  <meta property="og:type" content="website" /><meta property="og:title" content={title ?? `${site.name} | Portfolio`} /><meta property="og:description" content={desc ?? c.intro} />
+  <meta property="og:url" content={Astro.url.href} /><meta property="og:image" content={og} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+  <meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={og} />
+  {alt && <link rel="alternate" hreflang={lang === 'en' ? 'id' : 'en'} href={alt} />}
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" />
+</head>
+<body><slot /></body>
+</html>

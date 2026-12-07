@@ -1,0 +1,17 @@
+slug: example-mobile-app
+order: 40
+cat: mobile
+sample: true
+stack:
+- Flutter
+- Firebase
+en:
+  title: 'Example: mobile app project'
+  status: Placeholder
+  summary: 'Replace with your own app: who it is for and what it does.'
+  overview: Describe the app, its users, and the main features you built.
+id:
+  title: 'Contoh: proyek aplikasi mobile'
+  status: Placeholder
+  summary: 'Ganti dengan aplikasi Anda: untuk siapa dan fungsinya.'
+  overview: Jelaskan aplikasi, penggunanya, dan fitur utama yang Anda bangun.

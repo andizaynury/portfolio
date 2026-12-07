@@ -1,0 +1,17 @@
+# Made by: npm run new -- cert my-slug
+slug: __SLUG__
+order: 50
+type: cert             # cert | award | pub
+title: "Title"
+issuer: "Issuer or organizer"
+date: "2026-06"        # YYYY-MM
+credId: "ABC-123"      # optional
+url: "https://example.com/verify"   # optional (Verify link)
+image: /certs/my-cert.png           # optional, file in public/certs/
+tags: [NLP, Python]
+sample: false
+en:
+  desc: "What it covered or what you achieved."
+  # status: "In preparation"   # optional, handy for publications
+id:
+  desc: "Isi materi atau capaian Anda."

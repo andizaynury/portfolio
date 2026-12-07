@@ -1,0 +1,315 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+import CvMenu from './CvMenu.astro';
+import Entry from './Entry.astro';
+import Achievements from './Achievements.astro';
+import Testimonials from './Testimonials.astro';
+import Lightbox from './Lightbox.astro';
+import PostCard from './PostCard.astro';
+import { getCollection } from 'astro:content';
+import { site, skills, ui, content } from '../data/site';
+import { getProjects } from '../data/content';
+const { lang } = Astro.props as { lang: 'en' | 'id' };
+const u = ui[lang], c = content[lang], base = lang === 'id' ? '/id' : '';
+const alt = lang === 'id' ? '/' : '/id/';
+const centers = [[70,62,'#34D399'],[175,48,'#F5B942'],[125,122,'#7DD3FC']];
+const dots = centers.flatMap(([cx,cy,col],k) => Array.from({length:24},(_,i) => { const a = i*2.4+k, r = 4+((i*37+k*11)%28); return { x: +(Number(cx)+Math.cos(a)*r*1.5).toFixed(1), y: +(Number(cy)+Math.sin(a)*r).toFixed(1), c: col }; }));
+const rows = [['code', c.role, null], ['pin', c.location, null], ['clock', '', 'clock'], ['phone', site.phone, null], ['mail', site.email, `mailto:${site.email}`], ['link', site.web, '#top'], ['user', site.pronouns, null]];
+const icons: Record<string, string> = {
+  code:'m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14', pin:'M12 21s-7-6.2-7-11.2A7 7 0 0 1 19 9.8C19 14.8 12 21 12 21ZM12 7.4a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8',
+  clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM15.5 8.5l-2 5-5 2 2-5 5-2Z', phone:'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z',
+  mail:'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM3.5 7l8.5 6 8.5-6', link:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+  user:'M10 9a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM14 10l6-6m-4 0h4v4' };
+const H = 'mb-8 text-2xl font-semibold tracking-tight sm:mb-10 sm:text-4xl';
+const projects = await getProjects();
+const posts = (await getCollection('blog')).filter(p => p.data.lang === lang).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+const S = 'mx-auto max-w-6xl px-4 pb-16 sm:px-5 sm:pb-24';
+const wa = 'https://wa.me/' + site.phone.replace(/\D/g, '');
+const channels = [['mail', site.email, `mailto:${site.email}`], ['phone', `WhatsApp · ${site.phone}`, wa], ['link', 'LinkedIn', (site.socials.find((s: any) => s.name === 'LinkedIn')?.href ?? '#')]];
+const methods = [['direct', u.mDirect, u.mDirectHint], ['gmail', 'Gmail', 'mail.google.com'], ['outlook', 'Outlook', 'outlook.live.com'], ['yahoo', 'Yahoo Mail', 'mail.yahoo.com'], ['app', u.mApp, u.mAppHint]];
+const inp = 'mt-1.5 w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-base outline-none sm:text-sm transition placeholder:text-mute/60 focus:border-accent/60';
+---
+<Base lang={lang} alt={alt}>
+<Nav lang={lang} alt={alt} />
+<main id="top">
+<section class="relative overflow-hidden">
+  <div class="grid-bg"></div>
+  <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 pb-12 pt-10 sm:px-5 lg:grid-cols-[1.1fr_.9fr] lg:gap-20 lg:pb-16 lg:pt-24">
+    <div class="rise">
+      <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 font-mono text-[11px] text-mute sm:text-xs"><span class="size-1.5 rounded-full bg-accent"></span>{c.status}</p>
+      <h1 class="text-5xl font-semibold leading-[.98] tracking-tighter sm:text-7xl lg:text-8xl">{site.name}</h1>
+      <p class="mt-3 text-xl tracking-tight text-mute sm:mt-4 sm:text-3xl">{c.tagline}</p>
+      <p class="mt-5 max-w-lg text-base text-mute sm:mt-7 sm:text-lg">{c.intro}</p>
+      <div class="mt-7 flex flex-wrap gap-3 sm:mt-9">
+        <a href="#work" class="inline-flex h-11 items-center rounded-xl bg-accent px-6 font-medium text-bg transition hover:brightness-110">{u.seeWork}</a>
+        <button id="copy" class="inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-surface px-4 font-mono text-xs transition hover:border-accent/50 sm:px-5 sm:text-sm" data-email={site.email} data-copied={u.copied} data-copy={u.copy}>{site.email}<span class="text-xs text-mute" id="copyl">{u.copy}</span></button>
+        <CvMenu lang={lang} />
+      </div>
+    </div>
+    <div class="rise relative mx-auto w-full max-w-[190px] sm:max-w-[260px] lg:max-w-sm" style="animation-delay:.15s">
+      <div class="absolute -inset-2 rounded-[22px] border border-line sm:-inset-3 sm:rounded-[28px]"></div>
+      <div class="absolute inset-0 translate-x-3 translate-y-3 rounded-2xl border border-accent/40 sm:translate-x-4 sm:translate-y-4"></div>
+      <span class="absolute -left-2 -top-2 size-5 rounded-tl-xl border-l-2 border-t-2 border-accent sm:-left-3 sm:-top-3 sm:size-6"></span>
+      <span class="absolute -right-2 -top-2 size-5 rounded-tr-xl border-r-2 border-t-2 border-accent sm:-right-3 sm:-top-3 sm:size-6"></span>
+      <span class="absolute -bottom-2 -left-2 size-5 rounded-bl-xl border-b-2 border-l-2 border-accent sm:-bottom-3 sm:-left-3 sm:size-6"></span>
+      <span class="absolute -bottom-2 -right-2 size-5 rounded-br-xl border-b-2 border-r-2 border-accent sm:-bottom-3 sm:-right-3 sm:size-6"></span>
+      <div class="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-surface">
+        <img src="/photo.svg" alt={`${u.photo} ${site.name}`} width="800" height="1000" class="size-full object-cover" fetchpriority="high" />
+        <div class="scan absolute inset-x-0 h-px bg-accent/70 shadow-[0_0_14px_2px_rgba(52,211,153,.5)]"></div>
+        <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-bg/80 to-transparent"></div>
+        <p class="absolute bottom-2 left-3 font-mono text-[10px] text-ink/80 sm:bottom-3 sm:left-4 sm:text-[11px]">{site.handle}.jpg · 4:5</p>
+      </div>
+      <p class="absolute -left-10 bottom-16 hidden rounded-xl border border-line bg-surface/80 px-3 py-2 font-mono text-xs backdrop-blur sm:block"><span class="text-accent">●</span> {u.open}</p>
+      <p class="absolute -right-8 top-12 hidden rounded-xl border border-line bg-surface/80 px-3 py-2 font-mono text-xs text-amber backdrop-blur sm:block">NLP · ML</p>
+    </div>
+  </div>
+  <div class="relative mx-auto max-w-6xl px-4 pb-12 sm:px-5 sm:pb-16">
+    <div class="grid gap-x-12 gap-y-3.5 rounded-2xl border border-line bg-surface/60 p-4 backdrop-blur sm:grid-cols-2 sm:p-6">
+      {rows.map(([ic, text, extra]) => (
+        <div class={`flex min-w-0 items-center gap-3 font-mono text-[13px] sm:gap-3.5 sm:text-sm ${ic === 'code' ? 'sm:col-span-2' : ''}`} id={extra === 'clock' ? 'clock' : undefined} data-tz={extra === 'clock' ? site.tz : undefined} data-same={u.same} data-ahead={u.ahead} data-behind={u.behind} data-hu={u.hu} data-mu={u.mu}>
+          <span class="grid size-9 shrink-0 place-items-center rounded-[10px] border border-line bg-surface2 text-mute"><svg viewBox="0 0 24 24" class="size-[17px] fill-none stroke-current" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={icons[ic as string]} /></svg></span>
+          {extra === 'clock' ? <span><span id="time" class="text-accent">--:--</span> <span id="diff" class="text-mute"></span></span> : extra ? <a href={extra} class="break-all hover:text-accent">{text}</a> : <span class="break-words">{text}</span>}
+        </div>))}
+    </div>
+  </div>
+</section>
+
+<!-- Skill cloud: raw text scatters, then clusters into patterns -->
+<section class="border-y border-line bg-surface/40" aria-label="Skill clusters">
+  <div class="mx-auto max-w-6xl px-4 py-8 sm:px-5 sm:py-12">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <p class="font-mono text-xs text-mute">{u.cloudHint}</p>
+      <div class="inline-flex rounded-full border border-line bg-surface p-1 font-mono text-xs" role="group">
+        <button type="button" data-mode="raw" aria-pressed="true" class="rounded-full px-3.5 py-1 text-mute transition aria-pressed:bg-surface2 aria-pressed:text-ink">{u.cloudRaw}</button>
+        <button type="button" data-mode="cl" aria-pressed="false" class="rounded-full px-3.5 py-1 text-mute transition aria-pressed:bg-accent/15 aria-pressed:text-accent">{u.cloudCl}</button>
+      </div>
+    </div>
+    <div id="cloud" class="cloud relative" data-mode="raw" aria-hidden="true">
+      {skills.map((g, gi) => <div class="box" data-g={gi}><span>{g.g}</span></div>)}
+      {skills.flatMap((g, gi) => g.items.map(it => <span class="chip" data-g={gi}><i>{it[0]}</i></span>))}
+    </div>
+  </div>
+</section>
+
+<section id="about" class="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-5 sm:py-24 lg:grid-cols-[.8fr_1.2fr] lg:gap-12">
+  <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">{u.aboutTitle}</h2>
+  <div>
+    <div id="about-clip" class="relative overflow-hidden transition-[max-height] duration-500 ease-out motion-reduce:transition-none" style="max-height:11.5rem">
+      <div class="max-w-2xl space-y-7">{c.about.map((q: string, i: number) => (
+        <div class="grid grid-cols-[2rem_1fr] gap-x-3 sm:grid-cols-[2.5rem_1fr] sm:gap-x-4">
+          <span class="pt-0.5 font-mono text-xs text-accent">0{i + 1}</span>
+          <div><h3 class="mb-1.5 font-mono text-xs text-mute">{u.aboutLabels[i]}</h3><p class={`text-base sm:text-lg ${i === 0 ? 'text-ink/90' : 'text-mute'}`}>{q}</p></div>
+        </div>))}</div>
+      <div id="about-fade" class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-bg to-transparent transition-opacity duration-300"></div>
+    </div>
+    <button id="about-btn" type="button" aria-expanded="false" aria-controls="about-clip" class="group mt-5 inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-surface px-4 text-sm font-medium transition hover:border-accent/50">
+      <span class="group-aria-expanded:hidden">{u.more}</span><span class="hidden group-aria-expanded:inline">{u.less}</span>
+      <svg viewBox="0 0 24 24" class="size-4 fill-none stroke-current transition-transform group-aria-expanded:rotate-180" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <ul class="mt-8 flex flex-wrap gap-2 font-mono text-xs sm:text-sm">{c.focus.map((f: string) => <li class="rounded-full border border-line bg-surface px-3.5 py-1.5">{f}</li>)}</ul>
+  </div>
+</section>
+
+<section id="skills" class={S}>
+  <h2 class={H}>{u.skills}</h2>
+  <div class="grid gap-4 sm:grid-cols-2 sm:gap-5">{skills.map(g => (
+    <div class="spot rounded-2xl border border-line bg-surface p-5 sm:p-6"><h3 class="font-mono text-sm text-accent">{g.g}</h3>
+      <ul class="mt-4 flex flex-wrap gap-2 font-mono text-[13px] sm:text-sm">{g.items.map(([n, url, slug]) => (
+        <li><a href={url} target="_blank" rel="noopener noreferrer" title={`${u.hint}: ${n}`} class="group/s inline-flex cursor-pointer items-center gap-2 rounded-lg border border-line bg-surface2 py-1.5 pl-2 pr-3 transition duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:text-accent hover:shadow-[0_8px_20px_-10px_rgba(52,211,153,.5)]">
+          <span class="relative grid size-5 place-items-center text-[10px] text-accent">{n[0]}{slug && <img src={`https://cdn.simpleicons.org/${slug}/34D399`} alt="" width="20" height="20" loading="lazy" class="absolute inset-0 size-5 bg-surface2" onerror="this.remove()" />}</span>
+          {n}<svg viewBox="0 0 24 24" class="-ml-1 size-3 w-0 fill-none stroke-current opacity-0 transition-all group-hover/s:ml-0 group-hover/s:w-3 group-hover/s:opacity-100" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>))}</ul></div>))}</div>
+</section>
+
+<section id="work" class={S}>
+  <h2 class={H}>{u.work}</h2>
+  <div class="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 font-mono text-xs sm:mx-0 sm:flex-wrap sm:px-0 sm:text-sm" role="group">
+    {['all', 'web', 'mobile', 'data', 'ml'].map(f => <button data-f={f} aria-pressed={f === 'all' ? 'true' : 'false'} class="shrink-0 rounded-full border border-line bg-surface px-4 py-1.5 text-mute transition hover:text-ink aria-pressed:border-accent aria-pressed:bg-accent/10 aria-pressed:text-accent">{f === 'all' ? u.all : u.cats[f]}</button>)}
+  </div>
+  <div class="grid gap-4 sm:gap-5 md:grid-cols-3">{projects.map(p => { const t = p[lang]; return (
+    <a href={`${base}/projects/${p.slug}`} data-cat={p.cat} class={`spot group flex flex-col justify-between rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent/40 sm:p-7 ${p.featured ? 'md:col-span-2' : ''}`}>
+      <div>
+        <div class="flex items-start justify-between gap-3"><h3 class="text-xl font-medium tracking-tight sm:text-2xl">{t.title}</h3><span class="shrink-0 rounded-full border border-line px-2.5 py-1 font-mono text-[11px] text-amber sm:text-xs">{u.cats[p.cat]}</span></div>
+        <p class="mt-3 max-w-xl text-mute">{t.summary}</p>
+        {p.viz && <svg viewBox="0 0 240 170" class="mt-5 h-36 w-full sm:mt-6 sm:h-44" role="img" aria-label="Clusters">{dots.map(d => <circle cx={d.x} cy={d.y} r="2.6" fill={d.c} opacity=".85" />)}</svg>}
+      </div>
+      <div class="mt-5 flex items-end justify-between gap-4 sm:mt-6">
+        <p class="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-mute">{p.stack.slice(0, 3).map((s: string) => <span>{s}</span>)}</p>
+        <span class="inline-flex shrink-0 items-center gap-1.5 text-sm text-accent">{u.case}<svg viewBox="0 0 24 24" class="size-4 fill-none stroke-current transition-transform group-hover:translate-x-1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+      </div>
+    </a>); })}</div>
+  <p id="empty" hidden class="rounded-2xl border border-dashed border-line p-8 text-center font-mono text-sm text-mute">{u.empty}</p>
+</section>
+
+<section id="experience" class={S}>
+  <h2 class={H}>{u.exp}</h2>
+  <div class="space-y-3 sm:space-y-4">{c.experience.map((x: any) => <Entry icon="job" title={x.role} sub={x.org} meta={[x.period]} tags={x.tags} points={x.points} />)}</div>
+</section>
+
+<section id="education" class={S}>
+  <h2 class={H}>{u.edu}</h2>
+  <div class="space-y-3 sm:space-y-4">{c.education.map((e: any) => <Entry icon="edu" title={e.school} meta={[e.period, e.degree, e.field]} tags={e.tags} points={e.points} />)}</div>
+</section>
+
+<Achievements lang={lang} />
+<Testimonials lang={lang} />
+
+<section id="blog" class={S}>
+  <div class="mb-8 flex items-end justify-between gap-4 sm:mb-10"><h2 class="text-2xl font-semibold tracking-tight sm:text-4xl">{u.latest}</h2><a href={`${base}/blog`} class="shrink-0 text-sm text-accent hover:underline">{u.allPosts} →</a></div>
+  {posts.length ? <div class="grid gap-4 sm:gap-5 md:grid-cols-3">{posts.map(p => <PostCard lang={lang} post={p} />)}</div> : <p class="rounded-2xl border border-dashed border-line p-8 text-center font-mono text-sm text-mute">{u.noPosts}</p>}
+</section>
+
+<section id="contact" class={S}>
+  <div class="spot grid gap-8 rounded-3xl border border-line bg-surface p-5 sm:p-10 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
+    <div>
+      <h2 class="text-3xl font-semibold leading-tight tracking-tight sm:text-5xl">{u.contact}</h2>
+      <p class="mt-4 max-w-md text-mute">{u.contactSub}</p>
+      <p class="mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface2 px-3 py-1.5 font-mono text-xs"><span class="size-1.5 animate-pulse rounded-full bg-accent"></span>{u.reply}</p>
+      <ul class="mt-6 space-y-3 font-mono text-sm">{channels.map(([ic, text, href]) => (
+        <li><a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener" class="group flex min-w-0 items-center gap-3.5">
+          <span class="grid size-9 shrink-0 place-items-center rounded-[10px] border border-line bg-surface2 text-mute transition group-hover:border-accent/60 group-hover:text-accent"><svg viewBox="0 0 24 24" class="size-[17px] fill-none stroke-current" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={icons[ic]} /></svg></span>
+          <span class="break-all transition-colors group-hover:text-accent">{text}</span></a></li>))}</ul>
+      <div class="mt-6"><CvMenu lang={lang} /></div>
+    </div>
+    <div id="composer" data-key={site.web3formsKey} data-email={site.email} data-req={u.msgRequired} data-mailreq={u.mailRequired} data-sending={u.sending} data-sent={u.sent} data-nokey={u.noKey} data-fail={u.fail} data-opened={u.opened} data-copied={u.copied} data-copy={u.copyMsg} class="rounded-2xl border border-line bg-bg/50 p-4 sm:p-6">
+      <p class="font-mono text-xs text-mute">{u.topic}</p>
+      <div id="topics" class="mt-3 flex flex-wrap gap-2">{u.topics.map((tp: string, i: number) => <button type="button" data-t={tp} aria-pressed={i === 0 ? 'true' : 'false'} class="rounded-full border border-line bg-surface px-3.5 py-2 text-sm text-mute transition hover:text-ink aria-pressed:border-accent aria-pressed:bg-accent/10 aria-pressed:text-accent">{tp}</button>)}</div>
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <div><label for="cname" class="block font-mono text-xs text-mute">{u.yourName}</label><input id="cname" autocomplete="name" class={inp} /></div>
+        <div><label for="cmail" class="block font-mono text-xs text-mute">{u.yourEmail}</label><input id="cmail" type="email" inputmode="email" autocomplete="email" class={inp} /></div>
+      </div>
+      <label for="cmsg" class="mt-4 block font-mono text-xs text-mute">{u.message}</label>
+      <textarea id="cmsg" rows="5" placeholder={u.msgPh} class={inp}></textarea>
+      <input id="cbot" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <div class="relative inline-flex">
+          <button id="send" type="button" class="inline-flex h-11 items-center rounded-l-xl bg-accent px-5 text-sm font-medium text-bg transition hover:brightness-110 disabled:opacity-60">{u.send}</button>
+          <details data-pop="r" class="group">
+            <summary aria-label={u.sendVia} class="inline-flex h-11 w-10 cursor-pointer list-none items-center justify-center rounded-r-xl border-l border-bg/30 bg-accent text-bg transition hover:brightness-110 [&::-webkit-details-marker]:hidden"><svg viewBox="0 0 24 24" class="size-4 fill-none stroke-current transition-transform group-open:rotate-180" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></summary>
+            <div class="pop absolute bottom-full right-0 z-30 mb-2 w-[min(16rem,calc(100vw-2rem))] rounded-xl border border-line bg-surface p-1.5 shadow-2xl shadow-black/60">
+              <p class="px-3 pb-1 pt-2 font-mono text-[11px] text-mute">{u.sendVia}</p>
+              {methods.map(([id, label, hint]) => <button type="button" data-m={id} class="flex w-full flex-col rounded-lg px-3 py-2.5 text-left text-sm transition-colors hover:bg-surface2"><span>{label}</span><span class="font-mono text-[11px] text-mute">{hint}</span></button>)}
+            </div>
+          </details>
+        </div>
+        <button id="ccopy" type="button" class="inline-flex h-11 items-center rounded-xl border border-line bg-surface px-5 text-sm font-medium transition hover:border-accent/50">{u.copyMsg}</button>
+      </div>
+      <p id="cstatus" role="status" aria-live="polite" class="mt-3 min-h-5 font-mono text-xs"></p>
+      <p class="mt-1 text-xs text-mute">{u.note}</p>
+    </div>
+  </div>
+</section>
+</main>
+<Lightbox lang={lang} />
+<Footer lang={lang} />
+
+<script>
+  const clock = document.getElementById('clock'), time = document.getElementById('time'), diff = document.getElementById('diff');
+  const off = (z: string, n: Date) => { const p: Record<string,string> = {};
+    new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(n).forEach(x => p[x.type] = x.value);
+    return Math.round((Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second) - Math.floor(n.getTime()/1000)*1000)/60000); };
+  const tick = () => { if (!clock || !time || !diff) return; const d = clock.dataset, tz = d.tz!, n = new Date();
+    time.textContent = n.toLocaleTimeString('en-US',{timeZone:tz,hour:'2-digit',minute:'2-digit'});
+    const m = off(tz,n) + n.getTimezoneOffset(), a = Math.abs(m), h = Math.floor(a/60), r = a%60;
+    diff.textContent = m === 0 ? d.same! : `// ${h ? h+d.hu : ''}${r ? (h?' ':'')+r+d.mu : ''} ${m > 0 ? d.ahead : d.behind}`; };
+  tick(); setInterval(tick, 15000);
+  document.querySelectorAll<HTMLElement>('.spot').forEach(el => el.addEventListener('pointermove', e => { const b = el.getBoundingClientRect(); el.style.setProperty('--x', e.clientX-b.left+'px'); el.style.setProperty('--y', e.clientY-b.top+'px'); }));
+  const btn = document.getElementById('copy'), lab = document.getElementById('copyl');
+  btn?.addEventListener('click', async () => { try { await navigator.clipboard.writeText(btn.dataset.email!); lab!.textContent = btn.dataset.copied!; setTimeout(() => lab!.textContent = btn.dataset.copy!, 1500); } catch {} });
+  const fb = document.querySelectorAll<HTMLButtonElement>('[data-f]'), cards = document.querySelectorAll<HTMLElement>('[data-cat]'), empty = document.getElementById('empty');
+  fb.forEach(b => b.addEventListener('click', () => { const f = b.dataset.f; fb.forEach(x => x.setAttribute('aria-pressed', String(x === b))); let n = 0;
+    cards.forEach(c => { const s = f === 'all' || c.dataset.cat === f; c.hidden = !s; if (s) n++; }); if (empty) empty.hidden = n > 0; }));
+  // About: smooth read more
+  const aClip = document.getElementById('about-clip'), aBtn = document.getElementById('about-btn'), aFade = document.getElementById('about-fade');
+  const AB = '11.5rem';
+  aBtn?.addEventListener('click', () => {
+    if (!aClip || !aFade) return;
+    const open = aBtn.getAttribute('aria-expanded') === 'true';
+    aBtn.setAttribute('aria-expanded', String(!open));
+    if (open) { aClip.style.maxHeight = aClip.scrollHeight + 'px'; void aClip.offsetHeight; aClip.style.maxHeight = AB; aFade.style.opacity = '1'; }
+    else { aClip.style.maxHeight = aClip.scrollHeight + 'px'; aFade.style.opacity = '0'; aClip.addEventListener('transitionend', () => { if (aBtn.getAttribute('aria-expanded') === 'true') aClip.style.maxHeight = 'none'; }, { once: true }); }
+  });
+
+  // Skill cloud: scattered text -> clustered patterns
+  const cloud = document.getElementById('cloud');
+  if (cloud) {
+    cloud.classList.add('js');
+    const cols = ['#34D399', '#F5B942', '#7DD3FC', '#C4B5FD'];
+    const chips = [...cloud.querySelectorAll<HTMLElement>('.chip')], boxes = [...cloud.querySelectorAll<HTMLElement>('.box')];
+    const sc: number[][] = [], tg: number[][] = [], bx: number[][] = []; let H = 0;
+    chips.forEach((c, i) => {
+      c.style.setProperty('--c', cols[+c.dataset.g!]); c.style.setProperty('--d', `${-(i % 7) * 0.7}s`); c.style.setProperty('--dl', `${i * 14}ms`);
+      c.addEventListener('pointerenter', () => { cloud.dataset.hl = c.dataset.g!; });
+      c.addEventListener('pointerleave', () => { delete cloud.dataset.hl; });
+    });
+    boxes.forEach(b => b.style.setProperty('--c', cols[+b.dataset.g!]));
+    const place = () => {
+      const raw = cloud.dataset.mode === 'raw'; cloud.style.height = H + 'px';
+      chips.forEach((c, i) => { const [x, y, r] = raw ? sc[i] : [...tg[i], 0]; c.style.transform = `translate(${x}px,${y}px) rotate(${r}deg)`; });
+      boxes.forEach((b, i) => { const [x, y, w, h] = bx[i]; b.style.transform = `translate(${x}px,${y}px)`; b.style.width = w + 'px'; b.style.height = h + 'px'; });
+    };
+    const measure = () => {
+      const W = cloud.clientWidth, n = W >= 900 ? 4 : W >= 560 ? 2 : 1, cw = W / n, pad = 14, rh = 36;
+      const lay = [0, 1, 2, 3].map(g => { let x = pad, y = 40; const pos: [HTMLElement, number, number][] = [];
+        chips.filter(c => c.dataset.g === String(g)).forEach(c => { const w = c.offsetWidth; if (x > pad && x + w > cw - 6 - pad) { x = pad; y += rh; } pos.push([c, x, y]); x += w + 8; });
+        return { pos, h: y + rh + pad - 4 }; });
+      const rows = 4 / n, rowTop: number[] = [], rowH: number[] = []; let acc = 0;
+      for (let r = 0; r < rows; r++) { rowH[r] = Math.max(...lay.slice(r * n, r * n + n).map(l => l.h)); rowTop[r] = acc; acc += rowH[r] + 12; }
+      H = acc - 12;
+      lay.forEach((l, g) => { const r = Math.floor(g / n), ox = (g % n) * cw + 3, oy = rowTop[r]; bx[g] = [ox, oy, cw - 6, rowH[r]]; l.pos.forEach(([c, x, y]) => { tg[chips.indexOf(c)] = [ox + x, oy + y]; }); });
+      chips.forEach((c, i) => { sc[i] = [Math.random() * Math.max(10, W - c.offsetWidth), Math.random() * Math.max(10, H - 30), (Math.random() - .5) * 36]; });
+      place();
+    };
+    const setMode = (m: string) => { cloud.dataset.mode = m; document.querySelectorAll<HTMLElement>('button[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m))); place(); };
+    document.querySelectorAll<HTMLElement>('button[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode!)));
+    document.fonts.ready.then(() => { measure();
+      new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { setTimeout(() => setMode('cl'), 600); o.disconnect(); } }, { threshold: .4 }).observe(cloud); });
+    let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(measure, 150); });
+  }
+
+  // Contact composer: direct send (Web3Forms) or open a mail service
+  const cp = document.getElementById('composer');
+  if (cp) {
+    const g = (id: string) => document.getElementById(id) as HTMLInputElement;
+    const nameI = g('cname'), mailI = g('cmail'), msgI = g('cmsg'), bot = g('cbot'), st = g('cstatus'), sendBtn = g('send') as unknown as HTMLButtonElement, copyBtn = g('ccopy');
+    const d = cp.dataset, to = d.email!, enc = encodeURIComponent, tps = cp.querySelectorAll<HTMLButtonElement>('#topics button');
+    let topic = tps[0]?.dataset.t ?? '';
+    const say = (m: string, ok = false) => { st.textContent = m; st.className = `mt-3 min-h-5 font-mono text-xs ${ok ? 'text-accent' : 'text-amber'}`; };
+    const subj = () => `[${topic}] ${nameI.value}`.trim();
+    const body = () => { const who = [nameI.value.trim(), mailI.value.trim() && `<${mailI.value.trim()}>`].filter(Boolean).join(' ');
+      return [msgI.value.trim(), who && `— ${who}`].filter(Boolean).join('\n\n'); };
+    const urls: Record<string, () => string> = {
+      gmail: () => `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(to)}&su=${enc(subj())}&body=${enc(body())}`,
+      outlook: () => `https://outlook.live.com/mail/0/deeplink/compose?to=${enc(to)}&subject=${enc(subj())}&body=${enc(body())}`,
+      yahoo: () => `https://compose.mail.yahoo.com/?to=${enc(to)}&subject=${enc(subj())}&body=${enc(body())}`,
+      app: () => `mailto:${to}?subject=${enc(subj())}&body=${enc(body())}` };
+    const run = async (m: string) => {
+      if (!msgI.value.trim()) { say(d.req!); msgI.focus(); return; }
+      if (m !== 'direct') { const u = urls[m](); if (m === 'app') location.href = u; else window.open(u, '_blank', 'noopener'); say(d.opened!, true); return; }
+      if (bot.value) return;
+      if (!mailI.value || !mailI.validity.valid) { say(d.mailreq!); mailI.focus(); return; }
+      const key = d.key!; if (!key || key.startsWith('YOUR')) { say(d.nokey!); return; }
+      sendBtn.disabled = true; say(d.sending!, true);
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ access_key: key, subject: subj(), from_name: nameI.value || 'Portfolio visitor', name: nameI.value, email: mailI.value, message: `Topic: ${topic}\n\n${msgI.value}` }) });
+        const j = await r.json();
+        if (j.success) { say(d.sent!, true); msgI.value = ''; } else say(d.fail!);
+      } catch { say(d.fail!); }
+      sendBtn.disabled = false;
+    };
+    sendBtn.addEventListener('click', () => run('direct'));
+    cp.querySelectorAll<HTMLButtonElement>('button[data-m]').forEach(b => b.addEventListener('click', () => { b.closest('details')?.removeAttribute('open'); run(b.dataset.m!); }));
+    tps.forEach(b => b.addEventListener('click', () => { topic = b.dataset.t!; tps.forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
+    copyBtn.addEventListener('click', async () => { try { await navigator.clipboard.writeText(`[${topic}]\n${body()}`); copyBtn.textContent = d.copied!; setTimeout(() => copyBtn.textContent = d.copy!, 1500); } catch {} });
+  }
+
+  // Dropdowns: keep inside the viewport, close on outside click
+  document.querySelectorAll<HTMLDetailsElement>('details[data-pop]').forEach(dt => dt.addEventListener('toggle', () => {
+    if (!dt.open) return; const m = dt.querySelector<HTMLElement>('.pop'); if (!m) return; const pr = dt.dataset.pop === 'r';
+    const set = (right: boolean) => { m.style.left = right ? 'auto' : '0'; m.style.right = right ? '0' : 'auto'; };
+    set(pr); const r = m.getBoundingClientRect(); if (r.left < 8 || r.right > innerWidth - 8) set(!pr); }));
+  document.addEventListener('click', e => document.querySelectorAll<HTMLDetailsElement>('details[data-pop][open]').forEach(dt => { if (!dt.contains(e.target as Node)) dt.removeAttribute('open'); }));
+</script>
+</Base>

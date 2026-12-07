@@ -1,0 +1,21 @@
+---
+import { site, ui, content } from '../data/site';
+const lang = (Astro.props.lang ?? 'en') as 'en' | 'id'; const u = ui[lang]; const c = content[lang];
+---
+<footer class="border-t border-line bg-surface/30">
+  <div class="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-[1.3fr_.7fr_1fr]">
+    <div>
+      <a href={lang === 'id' ? '/id/#top' : '/#top'} class="font-mono text-lg">{site.handle}<span class="text-accent">_</span></a>
+      <p class="mt-4 max-w-sm text-mute">{c.intro}</p>
+      <p class="mt-5 inline-flex items-center gap-2 font-mono text-xs text-mute"><span class="size-1.5 rounded-full bg-accent"></span>{c.status}</p>
+    </div>
+    <nav aria-label="Footer"><p class="mb-4 font-mono text-xs text-mute">{u.navigate}</p>
+      <ul class="space-y-2.5 text-sm">{u.nav.map((n: string[]) => <li><a class="text-mute transition-colors hover:text-accent" href={n[1]}>{n[0]}</a></li>)}</ul></nav>
+    <div><p class="mb-4 font-mono text-xs text-mute">{u.find}</p>
+      <ul class="flex flex-wrap gap-3">{site.socials.map(s => (
+        <li><a href={s.href} aria-label={s.name} title={s.name} target={s.href.startsWith('mailto') ? undefined : '_blank'} rel="noopener noreferrer"
+          class="grid size-12 place-items-center rounded-xl border border-line bg-surface2 text-mute transition duration-200 hover:-translate-y-1 hover:border-accent/60 hover:text-accent hover:shadow-[0_8px_24px_-8px_rgba(52,211,153,.45)]">
+          <svg viewBox="0 0 24 24" class="size-5 fill-none stroke-current" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={s.icon} /></a></li>))}</ul></div>
+  </div>
+  <div class="border-t border-line"><div class="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 px-5 py-6 font-mono text-xs text-mute"><span>© 2026 {site.name}. {u.foot}</span><a class="hover:text-ink" href="#top">{u.top} ↑</a></div></div>
+</footer>

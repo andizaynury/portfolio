@@ -1,0 +1,10 @@
+slug: supervisor
+order: 10
+name: Supervisor name
+sample: true
+en:
+  role: Thesis supervisor
+  quote: Replace this with a real quote, and ask for permission before publishing it.
+id:
+  role: Dosen pembimbing
+  quote: Ganti dengan kutipan asli, dan minta izin sebelum menerbitkannya.

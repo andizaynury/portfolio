@@ -1,0 +1,19 @@
+---
+import { ui } from '../data/site';
+const u = ui[(Astro.props.lang ?? 'en') as 'en' | 'id'];
+---
+<dialog id="lb" class="m-auto max-h-[92vh] w-[min(94vw,1100px)] rounded-2xl border border-line bg-surface p-0 text-ink backdrop:bg-black/80 backdrop:backdrop-blur-sm">
+  <div class="relative">
+    <img id="lb-img" alt="" class="max-h-[76vh] w-full rounded-t-2xl bg-bg object-contain" />
+    <button id="lb-x" type="button" aria-label={u.close} class="absolute right-3 top-3 grid size-10 place-items-center rounded-lg border border-line bg-bg/80 backdrop-blur"><svg viewBox="0 0 24 24" class="size-4 fill-none stroke-current" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <p id="lb-cap" class="px-5 py-3 font-mono text-xs text-mute"></p>
+</dialog>
+<script>
+  const dlg = document.getElementById('lb') as HTMLDialogElement | null, img = document.getElementById('lb-img') as HTMLImageElement, cap = document.getElementById('lb-cap')!;
+  document.addEventListener('click', e => {
+    const t = e.target as HTMLElement, z = t.closest<HTMLElement>('[data-zoom]');
+    if (z && dlg) { img.src = z.dataset.src!; img.alt = z.dataset.cap ?? ''; cap.textContent = z.dataset.cap ?? ''; dlg.showModal(); return; }
+    if (t === dlg || t.closest('#lb-x')) dlg?.close();
+  });
+</script>

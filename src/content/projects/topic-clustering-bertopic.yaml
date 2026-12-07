@@ -1,0 +1,101 @@
+slug: topic-clustering-bertopic
+order: 10
+cat: ml
+featured: true
+viz: true
+sample: true
+images:
+- /projects/topic-map.svg
+- /projects/topic-sizes.svg
+stack:
+- Python
+- BERTopic
+- UMAP
+- HDBSCAN
+- scikit-learn
+- pandas
+links:
+  repo: https://github.com/username/repo
+  paper: '#'
+en:
+  title: Topic clustering of Informatics abstracts
+  status: In progress
+  role: Researcher & developer
+  duration: 12 months
+  team: Team of 5
+  captions:
+  - 'Intertopic map: each circle is a topic, grouped by similarity (sample data).'
+  - Number of abstracts per topic, with the outlier group shown in gray (sample data).
+  summary: A BERTopic pipeline that groups department abstracts into research topics, so recurring themes are easy
+    to see and compare.
+  overview: Thousands of student abstracts sit in a repository with no way to see what the department actually researches.
+    This project clusters them into readable topics and shows how those topics relate.
+  problem: Keyword search only finds what you already know to look for. The department needed a bird’s-eye view
+    of research themes without reading every abstract by hand.
+  approach:
+  - title: Collect and clean
+    body: Gathered abstracts, removed duplicates and boilerplate, handled mixed Indonesian and English text.
+  - title: Embed
+    body: Converted each abstract into a vector with a multilingual sentence-embedding model.
+  - title: Reduce and cluster
+    body: UMAP shrinks the vectors, then HDBSCAN finds dense groups and marks noise as outliers.
+  - title: Name the topics
+    body: BERTopic’s c-TF-IDF picks the most distinctive words per cluster to label each topic.
+  - title: Evaluate
+    body: Compared coherence scores across settings and checked topics by reading sample abstracts.
+  results:
+  - label: Abstracts processed
+    value: 1,000+
+  - label: Topics found
+    value: '12'
+  - label: Coherence (c_v)
+    value: '0.58'
+  - label: Outliers
+    value: 18%
+  challenges:
+  - Short abstracts gave noisy embeddings, so cleaning mattered more than model choice.
+  - Too many outliers at first; tuning min cluster size cut them sharply.
+  learnings:
+  - Always read real examples from each topic before trusting a metric.
+  - Reproducible notebooks save days when settings change.
+id:
+  title: Pengelompokan topik abstrak Informatika
+  status: Berjalan
+  role: Peneliti & developer
+  duration: 12 bulan
+  team: Tim 5 orang
+  captions:
+  - 'Peta antartopik: tiap lingkaran adalah topik, dikelompokkan menurut kemiripan (data contoh).'
+  - Jumlah abstrak per topik, dengan kelompok outlier berwarna abu-abu (data contoh).
+  summary: Pipeline BERTopic yang mengelompokkan abstrak jurusan menjadi topik penelitian, sehingga tema yang berulang
+    mudah dilihat dan dibandingkan.
+  overview: Ribuan abstrak mahasiswa tersimpan di repositori tanpa cara untuk melihat apa yang sebenarnya diteliti
+    jurusan. Proyek ini mengelompokkannya menjadi topik yang terbaca dan menunjukkan hubungan antartopik.
+  problem: Pencarian kata kunci hanya menemukan yang sudah Anda tahu. Jurusan butuh gambaran besar tema penelitian
+    tanpa membaca tiap abstrak satu per satu.
+  approach:
+  - title: Kumpulkan dan bersihkan
+    body: Mengumpulkan abstrak, menghapus duplikat dan teks baku, menangani teks campuran Indonesia dan Inggris.
+  - title: Embedding
+    body: Mengubah tiap abstrak menjadi vektor dengan model sentence-embedding multibahasa.
+  - title: Reduksi dan klaster
+    body: UMAP memperkecil dimensi vektor, lalu HDBSCAN menemukan kelompok padat dan menandai noise sebagai outlier.
+  - title: Beri nama topik
+    body: c-TF-IDF milik BERTopic memilih kata paling khas per klaster untuk melabeli topik.
+  - title: Evaluasi
+    body: Membandingkan skor koherensi antar pengaturan dan memeriksa topik dengan membaca contoh abstrak.
+  results:
+  - label: Abstrak diproses
+    value: 1.000+
+  - label: Topik ditemukan
+    value: '12'
+  - label: Koherensi (c_v)
+    value: 0,58
+  - label: Outlier
+    value: 18%
+  challenges:
+  - Abstrak pendek menghasilkan embedding yang berisik, jadi pembersihan lebih penting daripada pilihan model.
+  - Awalnya terlalu banyak outlier; menyetel ukuran klaster minimum menurunkannya tajam.
+  learnings:
+  - Selalu baca contoh nyata tiap topik sebelum percaya pada metrik.
+  - Notebook yang bisa direproduksi menghemat berhari-hari saat pengaturan berubah.

@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+import Lightbox from './Lightbox.astro';
+import { site, ui } from '../data/site';
+const { lang, p, next } = Astro.props as any;
+const u = ui[lang as 'en' | 'id'], t = p[lang], nt = next[lang], base = lang === 'id' ? '/id' : '';
+const alt = `${lang === 'id' ? '' : '/id'}/projects/${p.slug}`;
+const meta = [[u.role, t.role], [u.duration, t.duration], [u.team, t.team], [u.status, t.status]].filter(m => m[1]);
+const h = 'mb-5 text-xl font-semibold tracking-tight sm:mb-6 sm:text-2xl';
+---
+<Base lang={lang} alt={alt} title={`${t.title} | ${site.name}`}>
+<Nav lang={lang} alt={alt} />
+<main class="mx-auto max-w-4xl px-4 pb-16 pt-8 sm:px-5 sm:pb-24 sm:pt-12">
+  <a href={`${base}/#work`} class="font-mono text-sm text-mute transition-colors hover:text-accent">{u.back}</a>
+  {p.sample && <p class="mt-6 rounded-xl border border-amber/40 bg-amber/10 px-4 py-3 font-mono text-xs text-amber">{u.sample}</p>}
+  <p class="mt-8 font-mono text-sm text-amber">{u.cats[p.cat]}</p>
+  <h1 class="mt-2 text-3xl font-semibold leading-tight tracking-tighter sm:text-6xl">{t.title}</h1>
+  <p class="mt-4 max-w-2xl text-base text-mute sm:mt-5 sm:text-xl">{t.summary}</p>
+  <div class="mt-7 flex flex-wrap gap-3">
+    {p.links?.repo && <a href={p.links.repo} target="_blank" rel="noopener" class="inline-flex h-11 items-center rounded-xl bg-accent px-5 text-sm font-medium text-bg hover:brightness-110">{u.repo}</a>}
+    {p.links?.demo && <a href={p.links.demo} target="_blank" rel="noopener" class="inline-flex h-11 items-center rounded-xl bg-accent px-5 text-sm font-medium text-bg hover:brightness-110">{u.demo}</a>}
+    {p.links?.paper && <a href={p.links.paper} class="inline-flex h-11 items-center rounded-xl border border-line bg-surface px-5 text-sm font-medium hover:border-accent/50">{u.paper}</a>}
+  </div>
+  {meta.length > 0 && <dl class="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:mt-12 sm:grid-cols-4">{meta.map(m => <div class="bg-surface p-4 sm:p-5"><dt class="font-mono text-xs text-mute">{m[0]}</dt><dd class="mt-1.5 text-sm font-medium sm:text-base">{m[1]}</dd></div>)}</dl>}
+  {t.results?.length > 0 && <section class="mt-12 sm:mt-16"><h2 class={h}>{u.results}</h2><div class="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">{t.results.map((r: any) => <div class="rounded-2xl border border-line bg-surface p-4 sm:p-5"><p class="text-2xl font-semibold tracking-tight text-accent sm:text-3xl">{r.value}</p><p class="mt-1 text-sm text-mute">{r.label}</p></div>)}</div></section>}
+  {p.images?.length > 0 && <section class="mt-12 sm:mt-16"><h2 class={h}>{u.figures}</h2>
+    <div class="grid gap-4 sm:grid-cols-2">{p.images.map((src: string, i: number) => (
+      <figure class={i === 0 ? 'sm:col-span-2' : ''}>
+        <button type="button" data-zoom data-src={src} data-cap={t.captions?.[i]} class="group relative block w-full overflow-hidden rounded-2xl border border-line bg-surface">
+          <img src={src} alt={t.captions?.[i] ?? ''} width="1200" height="750" loading={i === 0 ? 'eager' : 'lazy'} class="h-auto w-full transition duration-500 group-hover:scale-[1.02]" />
+          <span class="absolute right-3 top-3 rounded-lg border border-line bg-bg/70 px-2 py-1 font-mono text-[11px] opacity-0 backdrop-blur transition group-hover:opacity-100">{u.zoom}</span>
+        </button>
+        <figcaption class="mt-2 font-mono text-xs text-mute">{t.captions?.[i]}</figcaption>
+      </figure>))}</div></section>}
+  {t.overview && <section class="mt-12 sm:mt-16"><h2 class={h}>{u.overview}</h2><p class="max-w-2xl text-base text-mute sm:text-lg">{t.overview}</p></section>}
+  {t.problem && <section class="mt-12 sm:mt-16"><h2 class={h}>{u.problem}</h2><p class="max-w-2xl text-base text-mute sm:text-lg">{t.problem}</p></section>}
+  {t.approach?.length > 0 && <section class="mt-12 sm:mt-16"><h2 class={h}>{u.how}</h2><ol class="space-y-3 sm:space-y-4">{t.approach.map((s: any, n: number) => <li class="flex gap-4 rounded-2xl border border-line bg-surface p-4 sm:gap-5 sm:p-6"><span class="font-mono text-sm text-accent">{String(n + 1).padStart(2, '0')}</span><div><h3 class="font-medium">{s.title}</h3><p class="mt-1 text-mute">{s.body}</p></div></li>)}</ol></section>}
+  {(t.challenges?.length > 0 || t.learnings?.length > 0) && <section class="mt-12 grid gap-8 sm:mt-16 sm:grid-cols-2">
+    {t.challenges?.length > 0 && <div><h2 class={h}>{u.challenges}</h2><ul class="list-disc space-y-2 pl-5 text-mute marker:text-amber">{t.challenges.map((x: string) => <li>{x}</li>)}</ul></div>}
+    {t.learnings?.length > 0 && <div><h2 class={h}>{u.learned}</h2><ul class="list-disc space-y-2 pl-5 text-mute marker:text-accent">{t.learnings.map((x: string) => <li>{x}</li>)}</ul></div>}</section>}
+  <section class="mt-12 sm:mt-16"><h2 class={h}>{u.built}</h2><ul class="flex flex-wrap gap-2 font-mono text-xs sm:gap-2.5 sm:text-sm">{p.stack.map((s: string) => <li class="rounded-full border border-line bg-surface px-3.5 py-1.5">{s}</li>)}</ul></section>
+  <a href={`${base}/projects/${next.slug}`} class="spot group mt-16 block rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent/40 sm:mt-20 sm:p-7"><p class="font-mono text-xs text-mute">{u.next}</p><p class="mt-2 text-xl font-medium tracking-tight sm:text-2xl">{nt.title} <span class="inline-block text-accent transition-transform group-hover:translate-x-1">→</span></p></a>
+</main>
+<Lightbox lang={lang} />
+<Footer lang={lang} />
+<script>
+  document.querySelectorAll<HTMLElement>('.spot').forEach(el => el.addEventListener('pointermove', e => { const b = el.getBoundingClientRect(); el.style.setProperty('--x', e.clientX - b.left + 'px'); el.style.setProperty('--y', e.clientY - b.top + 'px'); }));
+</script>
+</Base>

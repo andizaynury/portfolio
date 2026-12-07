@@ -1,0 +1,276 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@0.273.1/schema/sveltia-cms.json
+# Admin panel at /admin. Change `repo` below to your own GitHub "username/repository".
+backend:
+  name: github
+  repo: andizaynury/portfolio
+  branch: main
+
+site_url: https://your-domain.vercel.app
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  # ------------------------------------------------------------------ Projects
+  - name: projects
+    label: Projects
+    label_singular: Project
+    icon: work
+    folder: src/content/projects
+    extension: yaml
+    format: yaml
+    create: true
+    identifier_field: slug
+    summary: "{{fields.en.title}}"
+    media_folder: /public/projects
+    public_folder: /projects
+    fields:
+      - { name: slug, label: URL name, widget: string, pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Use lowercase letters, numbers and hyphens only.'], hint: 'Becomes /projects/<name>. Do not change it after publishing.' }
+      - { name: order, label: Order, widget: number, value_type: int, default: 100, min: 0, hint: 'Smaller number is shown first.' }
+      - name: cat
+        label: Category
+        widget: select
+        options:
+          - { label: Web Development, value: web }
+          - { label: Mobile Development, value: mobile }
+          - { label: Data Analysis, value: data }
+          - { label: Machine Learning & AI, value: ml }
+      - { name: featured, label: Wide card, widget: boolean, default: false }
+      - { name: viz, label: Topic-cluster graphic on the card, widget: boolean, default: false, hint: 'Only for topic-modeling projects.' }
+      - { name: sample, label: Sample content, widget: boolean, default: false, hint: 'On shows an "Example content" banner. Turn off for real projects.' }
+      - { name: stack, label: Tech stack, widget: list, hint: 'One item per line.' }
+      - name: links
+        label: Links
+        widget: object
+        required: false
+        fields:
+          - { name: repo, label: Source code URL, widget: string, required: false }
+          - { name: demo, label: Live demo URL, widget: string, required: false }
+          - { name: paper, label: Paper URL, widget: string, required: false }
+      - name: images
+        label: Images
+        widget: list
+        required: false
+        hint: 'Screenshots or charts. The first one is shown large.'
+        field: { name: image, label: Image, widget: image }
+      - name: en
+        label: English
+        widget: object
+        fields: &project_text
+          - { name: title, label: Title, widget: string }
+          - { name: summary, label: Short summary, widget: text, hint: 'One or two sentences for the card.' }
+          - { name: status, label: Status, widget: string, required: false }
+          - { name: role, label: Your role, widget: string, required: false }
+          - { name: duration, label: Duration, widget: string, required: false }
+          - { name: team, label: Team, widget: string, required: false }
+          - { name: captions, label: Image captions, widget: list, required: false, hint: 'One per line, in the same order as the images.' }
+          - { name: overview, label: Overview, widget: text, required: false }
+          - { name: problem, label: The problem, widget: text, required: false }
+          - name: approach
+            label: How it works (steps)
+            widget: list
+            required: false
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Step title, widget: string }
+              - { name: body, label: Description, widget: text }
+          - name: results
+            label: Results
+            widget: list
+            required: false
+            summary: "{{fields.label}}: {{fields.value}}"
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: value, label: Value, widget: string }
+          - { name: challenges, label: Challenges, widget: list, required: false }
+          - { name: learnings, label: What I learned, widget: list, required: false }
+      - name: id
+        label: Bahasa Indonesia
+        widget: object
+        fields: *project_text
+
+  # ------------------------------------------------------------- Achievements
+  - name: achievements
+    label: Achievements
+    label_singular: Achievement
+    icon: workspace_premium
+    folder: src/content/achievements
+    extension: yaml
+    format: yaml
+    create: true
+    identifier_field: slug
+    summary: "{{fields.title}}"
+    media_folder: /public/certs
+    public_folder: /certs
+    fields:
+      - { name: slug, label: URL name, widget: string, pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Use lowercase letters, numbers and hyphens only.'], hint: 'Only used as the file name.' }
+      - { name: order, label: Order, widget: number, value_type: int, default: 50, min: 0, hint: 'Smaller number is shown first.' }
+      - name: type
+        label: Type
+        widget: select
+        options:
+          - { label: Certificate, value: cert }
+          - { label: Award, value: award }
+          - { label: Publication, value: pub }
+      - { name: title, label: Title, widget: string }
+      - { name: issuer, label: Issuer / organizer / venue, widget: string }
+      - { name: date, label: Date, widget: string, pattern: ['^\d{4}-\d{2}$', 'Use the format YYYY-MM, for example 2026-06.'], hint: 'Format YYYY-MM.' }
+      - { name: credId, label: Credential ID, widget: string, required: false }
+      - { name: url, label: Verify / link URL, widget: string, required: false }
+      - { name: image, label: Certificate image, widget: image, required: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: sample, label: Sample content, widget: boolean, default: false, hint: 'On shows a "Sample" tag. Turn off for real items.' }
+      - name: en
+        label: English
+        widget: object
+        fields: &ach_text
+          - { name: desc, label: Description, widget: text }
+          - { name: status, label: Status (optional), widget: string, required: false, hint: 'For example: In preparation.' }
+      - name: id
+        label: Bahasa Indonesia
+        widget: object
+        fields: *ach_text
+
+  # ------------------------------------------------------------ Testimonials
+  - name: testimonials
+    label: Testimonials
+    label_singular: Testimonial
+    icon: format_quote
+    folder: src/content/testimonials
+    extension: yaml
+    format: yaml
+    create: true
+    identifier_field: slug
+    summary: "{{fields.name}}"
+    fields:
+      - { name: slug, label: URL name, widget: string, pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Use lowercase letters, numbers and hyphens only.'], hint: 'Only used as the file name.' }
+      - { name: order, label: Order, widget: number, value_type: int, default: 50, min: 0 }
+      - { name: name, label: Person name, widget: string }
+      - { name: sample, label: Sample content, widget: boolean, default: false, hint: 'Ask for permission before publishing a real quote.' }
+      - name: en
+        label: English
+        widget: object
+        fields: &quote_text
+          - { name: role, label: Their role, widget: string }
+          - { name: quote, label: Quote, widget: text }
+      - name: id
+        label: Bahasa Indonesia
+        widget: object
+        fields: *quote_text
+
+  # -------------------------------------------------------------------- Blog
+  - name: blog_en
+    label: Blog (English)
+    label_singular: Post
+    icon: edit_note
+    folder: src/content/blog/en
+    extension: md
+    create: true
+    summary: "{{title}}"
+    media_folder: /public/uploads/blog
+    public_folder: /uploads/blog
+    fields: &blog_fields
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Description, widget: text, hint: 'One sentence for the list and for link previews.' }
+      - { name: date, label: Date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false }
+      - { name: tags, label: Tags, widget: list, required: false }
+      - { name: pair, label: Translation key, widget: string, pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Use lowercase letters, numbers and hyphens only.'], hint: 'Use the SAME value in the English and Indonesian version of the same post.' }
+      - { name: sample, label: Sample post, widget: boolean, default: false, hint: 'On shows a "sample" banner. Turn off for real posts.' }
+      - { name: body, label: Body, widget: markdown }
+  - name: blog_id
+    label: Blog (Bahasa Indonesia)
+    label_singular: Tulisan
+    icon: edit_note
+    folder: src/content/blog/id
+    extension: md
+    create: true
+    summary: "{{title}}"
+    media_folder: /public/uploads/blog
+    public_folder: /uploads/blog
+    fields: *blog_fields
+
+  # ----------------------------------------------------------- Profile & site
+  - name: settings
+    label: Profile & site
+    icon: person
+    files:
+      - name: profile
+        label: Profile, contact, skills, experience, education
+        file: src/data/profile.json
+        format: json
+        fields:
+          - name: site
+            label: Identity & contact
+            widget: object
+            fields:
+              - { name: handle, label: Handle (logo text), widget: string }
+              - { name: name, label: Name, widget: string }
+              - { name: email, label: Email, widget: string, hint: 'Receives your contact messages.' }
+              - { name: phone, label: Phone / WhatsApp, widget: string, hint: 'Include the country code, for example +62 812...' }
+              - { name: web, label: Website, widget: string }
+              - { name: pronouns, label: Pronouns, widget: string, required: false }
+              - { name: tz, label: Time zone, widget: string, hint: 'For example Asia/Jakarta. Used by the live clock.' }
+          - name: socials
+            label: Social links
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - name: name
+                label: Platform
+                widget: select
+                options: [GitHub, Instagram, LinkedIn, Facebook, YouTube, Email]
+              - { name: href, label: URL, widget: string }
+          - name: skills
+            label: Skills
+            widget: list
+            summary: "{{fields.group}}"
+            fields:
+              - { name: group, label: Group name, widget: string }
+              - name: items
+                label: Skills
+                widget: list
+                summary: "{{fields.name}}"
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: url, label: Official website, widget: string }
+                  - { name: icon, label: Icon name (optional), widget: string, required: false, hint: 'A slug from simpleicons.org, for example python. Leave empty for a letter.' }
+          - name: en
+            label: English
+            widget: object
+            fields: &profile_text
+              - { name: tagline, label: Tagline, widget: string }
+              - { name: intro, label: Intro, widget: text }
+              - { name: status, label: Status badge, widget: string }
+              - { name: role, label: Role line (info card), widget: string }
+              - { name: location, label: Location, widget: string }
+              - name: about
+                label: About (paragraphs)
+                widget: list
+                hint: 'The first paragraph is the preview, the rest appear after "Read more".'
+                field: { name: paragraph, label: Paragraph, widget: text }
+              - { name: focus, label: Focus areas, widget: list }
+              - name: experience
+                label: Experience
+                widget: list
+                summary: "{{fields.role}} · {{fields.org}}"
+                fields:
+                  - { name: role, label: Role, widget: string }
+                  - { name: org, label: Organization, widget: string }
+                  - { name: period, label: Period, widget: string }
+                  - { name: tags, label: Tags, widget: list, required: false }
+                  - { name: points, label: Highlights, widget: list, required: false }
+              - name: education
+                label: Education
+                widget: list
+                summary: "{{fields.school}}"
+                fields:
+                  - { name: school, label: School, widget: string }
+                  - { name: period, label: Period, widget: string }
+                  - { name: degree, label: Degree, widget: string }
+                  - { name: field, label: Field of study, widget: string }
+                  - { name: tags, label: Tags, widget: list, required: false }
+                  - { name: points, label: Highlights, widget: list, required: false }
+          - name: id
+            label: Bahasa Indonesia
+            widget: object
+            fields: *profile_text

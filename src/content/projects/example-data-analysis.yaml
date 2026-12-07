@@ -1,0 +1,18 @@
+slug: example-data-analysis
+order: 30
+cat: data
+sample: true
+stack:
+- Python
+- pandas
+- Matplotlib
+en:
+  title: 'Example: data analysis project'
+  status: Placeholder
+  summary: 'Replace with your own analysis: the question, the data, and what you found.'
+  overview: Describe the dataset, the question you asked, and the decision your analysis supported.
+id:
+  title: 'Contoh: proyek analisis data'
+  status: Placeholder
+  summary: 'Ganti dengan analisis Anda: pertanyaan, data, dan temuannya.'
+  overview: Jelaskan dataset, pertanyaan yang diajukan, dan keputusan yang didukung analisis Anda.

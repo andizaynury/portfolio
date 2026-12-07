@@ -1,0 +1,40 @@
+slug: village-government-website
+order: 20
+cat: web
+sample: true
+stack:
+- Astro
+- Tailwind CSS
+- Responsive
+en:
+  title: Village government website
+  status: In progress
+  role: Web developer
+  duration: Ongoing
+  team: Solo
+  summary: Profile, news, and public information for residents, built to load fast on a phone.
+  overview: 'A full website for a village government: who they are, what they announce, and how residents reach
+    them.'
+  approach:
+  - title: Plan content
+    body: Listed pages and public documents residents ask for most.
+  - title: Design
+    body: Clear navigation and large text for low-end phones.
+  - title: Ship
+    body: Static build for fast loads on slow connections.
+id:
+  title: Website pemerintah desa
+  status: Berjalan
+  role: Web developer
+  duration: Berjalan
+  team: Sendiri
+  summary: Profil, berita, dan informasi publik untuk warga, dibuat agar cepat dimuat di ponsel.
+  overview: 'Website lengkap untuk pemerintah desa: siapa mereka, apa pengumumannya, dan bagaimana warga menghubungi
+    mereka.'
+  approach:
+  - title: Susun konten
+    body: Mendata halaman dan dokumen publik yang paling sering dicari warga.
+  - title: Desain
+    body: Navigasi jelas dan teks besar untuk ponsel kelas bawah.
+  - title: Rilis
+    body: Build statis agar cepat di koneksi lambat.

@@ -1,0 +1,10 @@
+slug: co-author
+order: 20
+name: Co-author name
+sample: true
+en:
+  role: Thesis co-author
+  quote: A short, specific sentence about working with you is more convincing than praise.
+id:
+  role: Rekan penulis tesis
+  quote: Satu kalimat singkat dan spesifik tentang bekerja bersama Anda lebih meyakinkan daripada pujian.

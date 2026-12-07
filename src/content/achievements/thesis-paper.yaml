@@ -1,0 +1,17 @@
+slug: thesis-paper
+order: 40
+type: pub
+title: Topic clustering of Informatics Engineering abstracts with BERTopic
+issuer: Journal or conference name
+date: 2026-12
+url: '#'
+tags:
+- BERTopic
+- NLP
+sample: true
+en:
+  desc: Thesis paper. Update the status, venue, and link when available.
+  status: In preparation
+id:
+  desc: Paper tesis. Perbarui status, venue, dan tautan saat tersedia.
+  status: Dalam persiapan

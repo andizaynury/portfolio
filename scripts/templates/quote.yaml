@@ -1,0 +1,11 @@
+# Made by: npm run new -- quote my-slug   (ask for permission before publishing a quote)
+slug: __SLUG__
+order: 50
+name: "Person name"
+sample: false
+en:
+  role: "Their role"
+  quote: "A short, specific sentence about working with you."
+id:
+  role: "Peran mereka"
+  quote: "Satu kalimat singkat dan spesifik tentang bekerja bersama Anda."
