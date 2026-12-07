@@ -152,22 +152,25 @@
     }
   ],
   "en": {
-    "tagline": "NLP researcher & web builder.",
-    "intro": "Informatics student who turns piles of text into topics people can read, and builds websites that organizations actually use.",
-    "status": "Open to research and web projects",
+    "tagline": "IT, Data & Software Enthusiast.",
+    "intro": "Informatics graduate passionate about building practical technology solutions through software development, IT systems, and data analytics. Experienced in developing web applications, managing databases and IT infrastructure, and transforming data into meaningful insights. Always exploring emerging technologies, from AI and NLP to AI Agent engineering.",
+    "status": "Open to opportunities & collaboration",
     "role": "Informatics Engineering Graduated @Universitas Trunojoyo Madura",
     "location": "Sidoarjo, Indonesia",
     "about": [
-      "I’m an Informatics Engineering student at Universitas Trunojoyo Madura, focused on natural language processing and machine learning. I like problems where messy text has to become something a person can read, compare, and act on.",
-      "My thesis applies BERTopic to cluster Informatics Engineering abstracts into research topics. The work covers cleaning mixed-language text, turning abstracts into embeddings, tuning the clustering, and checking whether the topics a model finds still make sense when a human reads them.",
-      "Beside research I build websites for real organizations. I’m building a full profile website for a village government, from deciding which pages residents need to shipping fast pages that work well on a phone.",
-      "The thesis is a team effort with co-authors and supervisors, so I care about clear notebooks and documented methods. I work in Bahasa Indonesia and English, and I’m open to research collaboration, internships, and web projects."
+      "I am an Informatics graduate from Universitas Trunojoyo Madura with a strong interest in technology development, problem-solving, and data processing. I enjoy understanding real-world challenges, exploring relevant technologies, and turning ideas into practical digital solutions. To me, technology is not just about writing code, but about creating meaningful solutions that make a difference.",
+      "I have experience in data processing, information analysis, and database management using SQL and Python. One of my academic projects was my undergraduate thesis, which applied BERTopic to identify and analyze research topic trends across thousands of Informatics thesis abstracts. The process involved text preprocessing, semantic embedding, dimensionality reduction, clustering, and result interpretation. I also explore Natural Language Processing (NLP), Machine Learning, GIS, and AI technologies for various analytical applications.",
+      "Beyond data analysis, I develop technology-driven solutions, ranging from village profile websites and neighborhood information systems to company websites and database-driven applications. I am familiar with the end-to-end development process, including requirements analysis, system design, feature development, database management, and deployment. I also have professional experience handling company IT operations, including network management, system maintenance, and hardware and software troubleshooting.",
+      "I believe that the ever-evolving technology landscape requires a continuous commitment to learning and adaptation. That is why I enjoy exploring new technologies and approaches, including AI Agent Engineering, open-source projects, and solutions that combine software and data. I am open to professional opportunities, new challenges, and collaborations where I can share knowledge, strengthen my skills, and contribute through technology."
     ],
     "focus": [
-      "Topic modeling",
-      "Text preprocessing",
-      "Cluster evaluation",
-      "Performance-first web"
+      "Software Development",
+      "IT Support",
+      "Data Analytics",
+      "Full-Stack Development",
+      "Database Management",
+      "AI Agent Engineering",
+      "NLP"
     ],
     "experience": [
       {
@@ -235,22 +238,25 @@
     ]
   },
   "id": {
-    "tagline": "Peneliti NLP & pembangun web.",
-    "intro": "Mahasiswa informatika yang mengubah tumpukan teks menjadi topik yang bisa dibaca, dan membangun website yang benar-benar dipakai organisasi.",
-    "status": "Terbuka untuk riset dan proyek web",
+    "tagline": "IT, Data & Software Enthusiast.",
+    "intro": "Lulusan Teknik Informatika dengan minat tinggi dalam membangun solusi teknologi praktis melalui software development, sistem TI, dan data analytics. Berpengalaman dalam mengembangkan aplikasi web, mengelola database serta infrastruktur TI, dan mengolah data menjadi insight yang bermakna. Selalu antusias mengeksplorasi teknologi terbaru, mulai dari AI dan NLP hingga AI Agent engineering.",
+    "status": "Open to opportunities & collaboration",
     "role": "Lulusan Teknik Informatika @Universitas Trunojoyo Madura",
     "location": "Sidoarjo, Indonesia",
     "about": [
-      "Saya mahasiswa Teknik Informatika di Universitas Trunojoyo Madura yang berfokus pada pemrosesan bahasa alami dan machine learning. Saya suka masalah di mana teks yang berantakan harus menjadi sesuatu yang bisa dibaca, dibandingkan, dan ditindaklanjuti.",
-      "Tesis saya menerapkan BERTopic untuk mengelompokkan abstrak Teknik Informatika menjadi topik penelitian. Pekerjaannya mencakup membersihkan teks campuran bahasa, mengubah abstrak menjadi embedding, menyetel pengelompokan, dan memeriksa apakah topik temuan model masuk akal saat dibaca manusia.",
-      "Di luar riset, saya membangun website untuk organisasi nyata. Saya sedang membangun website profil lengkap untuk pemerintah desa, mulai dari menentukan halaman yang dibutuhkan warga sampai merilis halaman cepat yang nyaman di ponsel.",
-      "Tesis ini dikerjakan bersama rekan penulis dan dosen pembimbing, jadi saya peduli pada notebook yang rapi dan metode yang terdokumentasi. Saya bekerja dalam Bahasa Indonesia dan Inggris, dan terbuka untuk kolaborasi riset, magang, dan proyek web."
+      "Saya merupakan lulusan Teknik Informatika Universitas Trunojoyo Madura yang memiliki ketertarikan pada pengembangan teknologi, pemecahan masalah, dan pengolahan data. Saya menikmati proses memahami suatu permasalahan, mengeksplorasi teknologi yang relevan, hingga membangun solusi digital yang dapat digunakan dalam kebutuhan nyata. Bagi saya, teknologi bukan sekadar tentang menulis kode, tetapi tentang bagaimana menciptakan sesuatu yang bermanfaat.",
+      "Saya memiliki pengalaman dalam pengolahan data, analisis informasi, dan pengelolaan database menggunakan SQL maupun Python. Salah satu proyek akademis saya adalah penelitian tugas akhir menggunakan BERTopic untuk mengidentifikasi dan mengelompokkan tren topik penelitian dari ribuan abstrak Teknik Informatika. Prosesnya mencakup text preprocessing, semantic embedding, dimensionality reduction, clustering, hingga interpretasi hasil. Saya juga mengeksplorasi NLP, Machine Learning, GIS, dan pemanfaatan teknologi AI untuk berbagai kebutuhan analisis.",
+      "Di luar pengolahan data, saya mengembangkan berbagai solusi berbasis teknologi, mulai dari website profil desa, sistem informasi lingkungan RT, website perusahaan, hingga aplikasi berbasis database. Saya terbiasa terlibat dalam proses pengembangan secara menyeluruh, mulai dari memahami kebutuhan, merancang sistem, mengembangkan fitur, mengelola database, hingga deployment. Saya juga memiliki pengalaman menangani kebutuhan operasional IT perusahaan, termasuk pengelolaan jaringan, pemeliharaan sistem, serta troubleshooting hardware dan software.",
+      "Saya percaya bahwa perkembangan teknologi menuntut kemauan untuk terus belajar dan beradaptasi. Karena itu, saya senang mengeksplorasi berbagai teknologi dan pendekatan baru, termasuk AI Agent Engineering, proyek open-source, serta pengembangan solusi yang menggabungkan software dan data. Saya terbuka terhadap kesempatan profesional, tantangan baru, dan kolaborasi yang memungkinkan saya berbagi pengetahuan, mengembangkan kemampuan, serta memberikan kontribusi melalui teknologi."
     ],
     "focus": [
-      "Topic modeling",
-      "Prapemrosesan teks",
-      "Evaluasi klaster",
-      "Web yang cepat"
+      "Software Development",
+      "IT Support",
+      "Data Analytics",
+      "Full-Stack Development",
+      "Database Management",
+      "AI Agent Engineering",
+      "NLP"
     ],
     "experience": [
       {
